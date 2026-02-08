@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Week Special</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* -------------------- GLOBAL STYLE -------------------- */
+/* -------------------- GLOBAL STYLE -------------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(90deg,#7643c8,#c95085,#63f59d,purple);
+    overflow-x:hidden;
+    animation: bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-100vh); opacity:0;}
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:40px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    color:white;
+}
+
+header h1{
+    font-family:'Great Vibes',cursive;
+    font-size:65px;
+    text-shadow:0 0 20px #ff0066;
+}
+
+header p{
+    font-size:22px;
+    letter-spacing:2px;
+}
+
+/* Container */
+.container{
+    width:90%;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* Cards */
+.card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:40px 0;
+    padding:35px;
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    transition:0.5s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(45deg,transparent,rgba(255,255,255,0.2),transparent);
+    transform:rotate(45deg);
+    top:-100%;
+    left:-100%;
+    transition:0.5s;
+}
+
+.card:hover::before{
+    top:100%;
+    left:100%;
+}
+
+.card:hover{
+    transform:scale(1.07);
+}
+
+/* Different Colors For Each Day */
+.card:nth-child(1){ background:linear-gradient(135deg,#ff4e50,#f9d423); }
+.card:nth-child(2){ background:linear-gradient(135deg,#ff6a00,#ee0979); }
+.card:nth-child(3){ background:linear-gradient(135deg,#8e2de2,#4a00e0); }
+.card:nth-child(4){ background:linear-gradient(135deg,#11998e,#38ef7d); }
+.card:nth-child(5){ background:linear-gradient(135deg,#fc466b,#3f5efb); }
+.card:nth-child(6){ background:linear-gradient(135deg,#ff512f,#dd2476); }
+.card:nth-child(7){ background:linear-gradient(135deg,#00c6ff,#0072ff); }
+.card:nth-child(8){ background:linear-gradient(135deg,#ff0000,#ff66cc); }
+
+/* Images */
+.card img{
+    width:260px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    transition:0.4s;
+}
+
+.card img:hover{
+    transform:scale(1.1) rotate(3deg);
+}
+
+/* Content */
+.content{
+    color:white;
+    max-width:500px;
+}
+
+.content h2{
+    font-family:'Great Vibes',cursive;
+    font-size:48px;
+    text-shadow:0 0 10px white;
+}
+
+.content span{
+    font-size:18px;
+    font-weight:bold;
+    display:block;
+    margin-bottom:10px;
+}
+
+/* Buttons */
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff0066;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+button:hover{
+    background:#ff0066;
+    color:white;
+    box-shadow:0 0 25px #ff0066;
+    transform:scale(1.15);
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,0,100,0.3);
+    color:white;
+    font-size:18px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .card{
+        flex-direction:column;
+        text-align:center;
+    }
+    .card img{
+        margin-bottom:20px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Valentine's Week Special My Dear Bangaram</h1>
+    <p>7 Days of Love & Romance 💖</p>
+</header>
+
+<div class="container">
+
+<!-- Rose Day -->
+<div class="card">
+    <div class="content">
+        <h2>Rose Day</h2>
+        <span>7th February</span><br>
+      <p> 🌹 Will you accept this rose as a symbol of my love?</p>
+
+<p>
+    🌹 Can I be the reason behind your smile every day?<br>
+
+🌹 Will you let our love bloom forever?<br>
+
+🌹 Can I walk with you in every season of life?<br>
+
+
+</p>
+        <button onclick="showMessage('Happy Rose Day 🌹')">Celebrate</button>
+    </div>
+    <img src="photo_4_2026-02-07_21-21-28.jpg">
+</div>
+
+<!-- Propose Day -->
+<div class="card">
+    <img src="photo_2_2026-02-07_21-21-28.jpg">
+    <div class="content">
+        <h2>Propose Day</h2>
+        <span>8th February</span><br>
+
+        <p>
+            💍 Will you be mine forever?<br>
+
+💍 Can I hold your hand for a lifetime?<br>
+
+💍 Will you build our dreams together with me?<br>
+
+💍 Can I call you my forever person?
+<br>
+💍 Will you say “Yes” to us?<br>
+        </p>
+       
+        <button onclick="showMessage('Will You Be Mine? 💖')">Propose</button>
+    </div>
+</div>
+
+<!-- Chocolate Day -->
+<div class="card">
+    <div class="content">
+        <h2>Chocolate Day</h2>
+        <span>9th February</span>
+        <p>
+
+🍫 Can I sweeten your life like chocolate?<br>
+
+🍫 Will you share every sweet moment with me?<br>
+
+🍫 Can I be your favorite sweetness forever?
+<br>
+🍫 Will you taste life’s happiness with me?<br>
+
+🍫 Can our love be as sweet as this chocolate?</p>
+        <button onclick="showMessage('Sending Sweet Chocolates 🍫')">Send</button>
+    </div>
+    <img src="photo_5_2026-02-07_21-21-28.jpg">
+</div>
+
+<!-- Teddy Day -->
+<div class="card">
+    <img src="photo_1_2026-02-07_21-21-28.jpg">
+    <div class="content">
+        <h2>Teddy Day</h2>
+        <span>10th February</span>
+        <p>🧸 Can I be your comfort hug always?<br>
+
+🧸 Will you hold me tight in tough times?<br>
+
+🧸 Can I be your safe place forever?<br>
+
+🧸 Will you cuddle with me through every storm?<br>
+
+🧸 Can I stay in your arms forever?</p>
+        <button onclick="showMessage('A Big Teddy Hug 🧸')">Send Teddy</button>
+    </div>
+</div>
+
+<!-- Promise Day -->
+<div class="card">
+    <div class="content">
+        <h2>Promise Day</h2>
+        <span>11th February</span>
+        <p>💞 Will you promise to stand by me always?<br>
+
+💞 Can we promise never to give up on each other?<br>
+
+💞 Will you trust me with your heart?<br>
+
+💞 Can we promise to grow together?<br>
+
+💞 Will you promise forever love?
+</p>
+        <button onclick="showMessage('I Promise Forever 💕')">Promise</button>
+    </div>
+    <img src="photo_10_2026-02-07_21-21-28.jpg">
+</div>
+
+<!-- Hug Day -->
+<div class="card">
+    <img src="photo_11_2026-02-07_21-21-28.jpg">
+    <div class="content">
+        <h2>Hug Day</h2>
+        <span>12th February</span>
+        <p>🤗 Can I hug you whenever you feel low?<br>
+
+🤗 Will you wrap me in your warmth forever?<br>
+
+🤗 Can our hugs heal every pain?<br>
+
+🤗 Will you hold me close always?<br>
+
+🤗 Can I find peace in your arms forever?</p>
+        <button onclick="showMessage('Sending You Warm Hugs 🤗')">Hug</button>
+    </div>
+</div>
+
+<!-- Kiss Day -->
+<div class="card">
+    <div class="content">
+        <h2>Kiss Day</h2>
+        <span>13th February</span>
+        <p>💋 Can I steal a sweet kiss from you?<br>
+
+💋 Will you seal our love with a kiss?<br>
+
+💋 Can every kiss remind you of my love?<br>
+
+💋 Will you make this moment unforgettable?<br>
+
+💋 Can our love be sealed forever?</p>
+        <button onclick="showMessage('A Sweet Kiss For You 💋')">Kiss</button>
+    </div>
+    <img src="photo_5_2026-02-07_21-21-28.jpg">
+</div>
+
+<!-- Valentine Day -->
+<div class="card">
+    <img src="photo_10_2026-02-07_21-21-28.jpg">
+    <div class="content">
+        <h2>Valentine's Day</h2>
+        <span>14th February</span>
+   
+        <p>
+            ❤️ Will you be my Valentine today and always?<br>
+
+❤️ Can we celebrate love every day?<br>
+
+❤️ Will you make memories with me forever?<br>
+
+❤️ Can I love you endlessly?<br>
+
+❤️ Will our love story never end?
+        </p>
+        <button onclick="showMessage('Happy Valentine’s Day ❤️')">Celebrate Love</button>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    © 2026 Valentine's Week | Made With ❤️
+</footer>
+
+<script>
+
+/* Popup Message */
+function showMessage(msg){
+    alert(msg);
+}
+
+const colors = ["❤️","💙","💚","💜","💛","💖","💘"];
+
+setInterval(function(){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = Math.random()*30+20+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},400);
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cinematic Love Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:1000px;
+  color:white;
+  position:relative;
+}
+
+/* ===== BACKGROUND SLIDESHOW ===== */
+.slideshow{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  z-index:-2;
+  background-size:cover;
+  background-position:center;
+  animation:slideShow 18s infinite;
+}
+
+@keyframes slideShow{
+  0%{background-image:url("photo_10_2026-02-07_21-21-28.jpg");}
+  33%{background-image:url(photo_4_2026-02-07_21-21-28.jpg);}
+  66%{background-image:url(photo_5_2026-02-07_21-21-28.jpg);}
+  100%{background-image:url(photo_11_2026-02-07_21-21-28.jpg);}
+}
+
+/* Dark overlay */
+.slideshow::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+}
+
+/* 3D Scene */
+.scene{
+  transform:translateZ(-400px) scale(0.6);
+  transition:2s ease;
+  text-align:center;
+  position:relative;
+}
+.scene.active{
+  transform:translateZ(0) scale(1);
+}
+
+/* Title */
+.title{
+  font-size:50px;
+  font-weight:900;
+  text-shadow:0 0 20px #ff0055;
+  min-height:70px;
+  margin-bottom:30px;
+}
+
+/* Start Button */
+.start-btn{
+  padding:15px 35px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  background:#ff0055;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff0055;
+}
+
+/* Proposal */
+.proposal{
+  display:none;
+  background:white;
+  color:black;
+  padding:25px;
+  border-radius:20px;
+  margin-top:30px;
+  position:relative;
+}
+.proposal button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+.yes{background:#ff0055;color:white;}
+.no{background:gray;color:white;position:absolute;}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:15px;
+  top:-20px;
+  animation:fall 5s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);}
+}
+
+/* Firework */
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:explode 1s forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+
+/* ===== FLOATING HEARTS (Bottom → Top) ===== */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:22px;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  to{
+    transform:translateY(-120vh);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="slideshow"></div>
+
+<div class="scene" id="scene">
+
+<h1 class="title" id="title"></h1>
+
+<button class="start-btn" onclick="startLove()">Start Love Magic 💎</button>
+
+<div class="proposal" id="proposal">
+  <h2>Will You Be Mine Forever? 💍</h2>
+  <button class="yes" onclick="celebrateYes()">
+    <a href="next.html" style="text-decoration: none;">YES</a>
+  </button>
+  <button class="no" id="noBtn">NO</button>
+</div>
+
+</div>
+
+<audio id="boom" src="Vennilavu Saaral.mp3"></audio>
+
+<script>
+
+const text="Valentine's Week Special 💖 My Dear Sunshine 💖";
+let i=0;
+
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("title").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeEffect,70);
+  }
+}
+
+function startLove(){
+  document.getElementById("scene").classList.add("active");
+  typeEffect();
+  launchFireworks();
+  startConfetti();
+  startHearts();
+
+  setTimeout(()=>{
+    document.getElementById("proposal").style.display="block";
+  },4000);
+}
+
+/* Fireworks */
+function launchFireworks(){
+  const sound=document.getElementById("boom");
+  sound.play();
+
+  for(let i=0;i<100;i++){
+    const fw=document.createElement("div");
+    fw.classList.add("firework");
+    fw.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    fw.style.left="50%";
+    fw.style.top="50%";
+    fw.style.setProperty('--x',(Math.random()*500-250)+"px");
+    fw.style.setProperty('--y',(Math.random()*500-250)+"px");
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+
+/* Confetti Continuous */
+function startConfetti(){
+  setInterval(()=>{
+    const conf=document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  },150);
+}
+
+/* Floating Hearts */
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    heart.style.animationDuration=Math.random()*5+5+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),10000);
+  },500);
+}
+
+/* NO Button Run Away */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*200+"px";
+  noBtn.style.top=Math.random()*100+"px";
+});
+
+/* YES Celebration */
+function celebrateYes(){
+  launchFireworks();
+  
+}
+
+</script>
+
+</body>
+</html>
